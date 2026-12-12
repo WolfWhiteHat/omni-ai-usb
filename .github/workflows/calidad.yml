@@ -28,7 +28,7 @@ jobs:
           FUGAS_HASHES: ${{ secrets.FUGAS_HASHES }}
       # Secretos conocidos (claves de API, tokens) en todo el historial.
       - name: Buscar secretos con gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
