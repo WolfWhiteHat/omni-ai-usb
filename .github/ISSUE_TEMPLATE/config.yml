@@ -1,0 +1,6 @@
+# Propósito: desactivar los issues en blanco y señalar el canal privado para seguridad.
+blank_issues_enabled: false
+contact_links:
+  - name: Problema de seguridad o fuga de información
+    url: https://github.com/WolfWhiteHat/omni-ai-usb-showcase/security/advisories/new
+    about: Avísalo en privado, nunca en un issue público.

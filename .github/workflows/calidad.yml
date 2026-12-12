@@ -1,0 +1,45 @@
+# Propósito: en cada cambio, comprobar que no se filtra nada privado y que los ejemplos funcionan.
+# Depende de: scripts/revisar_fugas.py, examples/, tests/, secreto FUGAS_HASHES
+# Consumido por: GitHub Actions (push a main y pull requests)
+name: calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Solo lectura: este pipeline no necesita escribir nada.
+permissions:
+  contents: read
+
+jobs:
+  antifugas:
+    name: Antifugas
+    runs-on: ubuntu-latest
+    steps:
+      # Traemos todo el historial: gitleaks lo revisa entero, no solo el último commit.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Nuestros patrones + la lista prohibida en forma de huellas (nunca en claro).
+      - name: Revisar fugas de información privada
+        run: python3 scripts/revisar_fugas.py
+        env:
+          FUGAS_HASHES: ${{ secrets.FUGAS_HASHES }}
+      # Secretos conocidos (claves de API, tokens) en todo el historial.
+      - name: Buscar secretos con gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  ejemplos:
+    name: Ejemplos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Los ejemplos no tienen dependencias: solo hace falta el ejecutor de pruebas.
+      - run: pip install pytest
+      - run: python3 -m pytest -q

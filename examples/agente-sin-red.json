@@ -1,0 +1,21 @@
+{
+  "$comment": "Configuración de ejemplo para un agente de código compatible con proveedores tipo OpenAI: solo el servidor local, sin actualizaciones, sin compartir y sin telemetría. Ajusta los nombres de las claves a tu herramienta.",
+  "enabled_providers": ["local"],
+  "provider": {
+    "local": {
+      "name": "Modelo local del USB",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "no-se-usa",
+        "timeout": false
+      },
+      "models": {
+        "modelo-activo": { "name": "Modelo activo" }
+      }
+    }
+  },
+  "model": "local/modelo-activo",
+  "autoupdate": false,
+  "share": "disabled",
+  "telemetry": false
+}

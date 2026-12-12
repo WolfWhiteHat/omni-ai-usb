@@ -1,0 +1,15 @@
+# Propósito: lo que nunca se sube a este repositorio PÚBLICO.
+# Lista local de términos prohibidos: solo existe en el disco de quien mantiene el repo
+.fugas-prohibidas.local
+# Secretos y entornos
+.env
+.env.*
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# Ruido del sistema y del editor
+.DS_Store
+.vscode/
+.idea/
