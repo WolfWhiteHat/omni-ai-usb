@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Traemos todo el historial: gitleaks lo revisa entero, no solo el último commit.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       # Nuestros patrones + la lista prohibida en forma de huellas (nunca en claro).
@@ -36,7 +36,7 @@ jobs:
     name: Ejemplos
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
