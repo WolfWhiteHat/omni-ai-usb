@@ -1,0 +1,8 @@
+# Propósito: mantener al día las acciones de GitHub del pipeline de calidad.
+# Consumido por: GitHub Dependabot
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,17 @@
+# Propósito: revisar fugas y secretos antes de cada commit, en tu propio ordenador.
+# Depende de: scripts/revisar_fugas.py · Consumido por: pre-commit (`pre-commit install`)
+repos:
+  - repo: local
+    hooks:
+      # Nuestra revisión: IPs privadas, correos, rutas personales y términos prohibidos.
+      - id: revisar-fugas
+        name: revisar fugas de información privada
+        entry: python3 scripts/revisar_fugas.py
+        language: system
+        pass_filenames: false
+        always_run: true
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      # Secretos conocidos (claves de API, tokens) en lo que se va a commitear.
+      - id: gitleaks

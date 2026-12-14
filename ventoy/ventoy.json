@@ -1,0 +1,35 @@
+{
+  "control": [
+    { "VTOY_DEFAULT_MENU_MODE": "1" },
+    { "VTOY_DEFAULT_SEARCH_ROOT": "/ISOs" },
+    { "VTOY_LINUX_REMOUNT": "1" },
+    { "VTOY_SECONDARY_BOOT_MENU": "1" },
+    { "VTOY_MENU_TIMEOUT": "20" }
+  ],
+  "menu_alias": [
+    {
+      "image": "/ISOs/Sistemas-Live/kali-linux-2025.3-live-amd64.iso",
+      "alias": "Kali Linux 2025.3 Live (Pentesting + OMNI_AI Offline)"
+    },
+    {
+      "image": "/ISOs/Sistemas-Live/tails-amd64-7.17.1.iso",
+      "alias": "Tails 7.17.1 OS (Privacidad Total + Tor + Amnesia RAM)"
+    },
+    {
+      "image": "/ISOs/Rescate-Diagnostico/systemrescue-13.03-amd64.iso",
+      "alias": "SystemRescue 13.03 (GParted, TestDisk, PhotoRec, ddrescue, chntpw, SMART)"
+    },
+    {
+      "image": "/ISOs/Rescate-Diagnostico/clonezilla-live-3.3.3-37-amd64.iso",
+      "alias": "Clonezilla Live 3.3.3 (Clonación y Backup Completo de Discos)"
+    },
+    {
+      "image": "/ISOs/Rescate-Diagnostico/shredos-0.43.1-x86_64-lite.iso",
+      "alias": "ShredOS v0.43.1 (Borrado Seguro Certificado DoD / NIST)"
+    },
+    {
+      "image": "/ISOs/Rescate-Diagnostico/memtest86plus-9.00-x86_64.iso",
+      "alias": "Memtest86+ v9.00 (Diagnóstico Profesional de Memoria RAM)"
+    }
+  ]
+}

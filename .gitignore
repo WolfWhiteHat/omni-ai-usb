@@ -1,0 +1,51 @@
+# ==============================================================================
+# OMNI_AI / omni-ai-usb — .gitignore
+# Los modelos GGUF (~40 GB), binarios compilados y APK viven en el pendrive USB
+# y se reconstruyen de forma determinista con ./provision-usb.sh
+# ==============================================================================
+
+# Modelos GGUF, proyectores multimodales e ISOs Live
+models/*.gguf
+models/*.bin
+ISOs/*.iso
+ISOs/*.torrent
+ISOs/*.aria2
+
+# Binarios multiplataforma y librerias dinamicas
+bin/mac/*
+bin/linux/*
+bin/linux-arm64/*
+bin/win/*
+!bin/mac/.gitkeep
+!bin/linux/.gitkeep
+!bin/linux-arm64/.gitkeep
+!bin/win/.gitkeep
+
+# Base vectorial RAG local y transcripciones del usuario (mantener guía BIENVENIDA_RAG.md)
+rag/vectordb/*
+!rag/vectordb/.gitkeep
+rag/documentos/*
+!rag/documentos/BIENVENIDA_RAG.md
+transcripciones/*
+!transcripciones/.gitkeep
+
+# App Android APK
+mobile-apps/*.apk
+!mobile-apps/.gitkeep
+
+# Logs temporales, caches, sesiones portables y archivos del SO
+*.log
+.tmp_extract/
+.opencode-state/
+conversaciones/
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Lista local de términos prohibidos (nunca se sube) y caché de Python
+.fugas-prohibidas.local
+__pycache__/

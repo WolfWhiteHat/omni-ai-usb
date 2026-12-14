@@ -1,0 +1,72 @@
+# Propósito: en cada cambio, comprobar que los scripts y la configuración del pendrive son válidos
+#            y que no se cuela nada privado en el repositorio.
+# Depende de: *.sh, config/opencode.json, models/MANIFEST.json, ventoy/ventoy.json, rag-engine.py,
+#             scripts/revisar_fugas.py y el secreto FUGAS_HASHES
+# Consumido por: GitHub Actions (push a main y pull requests)
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+# Solo lectura. gitleaks lee la lista de commits de cada pull request, por eso ve las PR (sin tocarlas).
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    name: Scripts y configuración
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Cada script de Bash se lee entero sin ejecutarlo: un error de sintaxis rompería el pendrive.
+      - name: Sintaxis de los scripts de Bash
+        run: |
+          for s in *.sh scripts/*.sh; do
+            [ -f "$s" ] || continue
+            echo "Comprobando $s..."
+            bash -n "$s"
+          done
+
+      # Las tres configuraciones que el pendrive lee al arrancar tienen que ser JSON válido.
+      - name: Ficheros JSON
+        run: |
+          jq empty config/opencode.json
+          jq empty models/MANIFEST.json
+          jq empty ventoy/ventoy.json
+
+      # El motor RAG no tiene dependencias: basta con que Python lo compile.
+      - name: Motor RAG
+        run: python3 -m py_compile rag-engine.py
+
+      # La documentación y las normas de la comunidad son parte del producto.
+      - name: Ficheros obligatorios
+        run: |
+          for f in LICENSE SECURITY.md CODE_OF_CONDUCT.md CONTRIBUTING.md SUPPORT.md README.md MANUAL_USO.md MANUAL_INSTALACION.md SHA256SUMS.txt docs/ARQUITECTURA.md; do
+            test -f "$f" || { echo "Falta el fichero obligatorio: $f"; exit 1; }
+          done
+
+  antifugas:
+    name: Antifugas
+    runs-on: ubuntu-latest
+    steps:
+      # Todo el historial: gitleaks lo revisa entero, no solo el último commit.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Patrones genéricos (IPs privadas, correos, rutas) + términos prohibidos en forma de huellas.
+      - name: Revisar fugas de información privada
+        run: python3 scripts/revisar_fugas.py
+        env:
+          FUGAS_HASHES: ${{ secrets.FUGAS_HASHES }}
+      # Secretos conocidos (claves de API, tokens) en todo el historial.
+      - name: Buscar secretos con gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Sin comentarios en la pull request: el token es de solo lectura
+          GITLEAKS_ENABLE_COMMENTS: "false"

@@ -1,0 +1,41 @@
+name: 🐛 Reporte de Error (Bug Report)
+description: Reporta un fallo en los instaladores, lanzadores, motor RAG, Whisper o Ventoy.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Plataforma afectada
+      options:
+        - macOS (Apple Silicon)
+        - Windows 10/11 (CMD .bat)
+        - Windows 10/11 (PowerShell .ps1)
+        - Linux (x86_64)
+        - Linux (ARM64)
+        - Kali Linux Live / SystemRescue / Tails
+        - iOS / Android (PocketPal)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del problema
+      description: ¿Qué ocurrió y qué esperabas que ocurriera?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      placeholder: |
+        1. Ejecutar ...
+        2. Elegir opción ...
+        3. Error mostrado ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Salida de terminal / Diagnóstico (sin datos privados)
+      render: shell

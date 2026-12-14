@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Reportar vulnerabilidad de seguridad (privado)
+    url: https://github.com/WolfWhiteHat/omni-ai-usb/security/advisories/new
+    about: Nunca reportes fallos de seguridad en Issues públicos. Usa el canal privado.
+  - name: 📘 Manuales paso a paso por plataforma
+    url: https://github.com/WolfWhiteHat/omni-ai-usb/blob/main/manuales/00_INDICE_MANUALES.md
+    about: Consulta los comandos exactos para macOS, Windows, Linux, Live OS e iOS/Android.

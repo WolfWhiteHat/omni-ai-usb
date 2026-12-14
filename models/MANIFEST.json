@@ -1,0 +1,181 @@
+{
+  "project": "OMNI_AI (omni-ai-usb) — Unified Ventoy + Live OS + Air-Gapped AI Suite",
+  "version": "3.6.0",
+  "binaries": {
+    "ventoy_tag": "v1.1.18",
+    "llama_cpp_tag": "b12532",
+    "whisper_cpp_tag": "b5454",
+    "opencode_tag": "v1.19.6",
+    "pocketpal_tag": "v1.24.0"
+  },
+  "audio_models": [
+    {
+      "id": "whisper-small-q5_1",
+      "file": "whisper-small-q5_1.bin",
+      "name": "Whisper Small Multilingual (Q5_1)",
+      "size_bytes": 190085487,
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin",
+      "role": "Transcripción de audio 100% offline en español/inglés (.wav, .mp3, .flac, .ogg, .m4a -> .txt y .srt)."
+    }
+  ],
+  "live_isos": [
+    {
+      "id": "kali-linux-live",
+      "file": "Sistemas-Live/kali-linux-2025.3-live-amd64.iso",
+      "name": "Kali Linux 2025.3 Live (amd64)",
+      "size_bytes": 5020180480,
+      "sha256": "001bc48f0b689b6e114c170463b1d966c45bfdd13d30ef081e087f313f4d8459",
+      "url": "https://old.kali.org/kali-images/kali-2025.3/kali-linux-2025.3-live-amd64.iso",
+      "role": "Sistema Live de pentesting y auditoría (descarga HTTPS directa, arranca en RAM y monta OMNI_AI vía VTOY_LINUX_REMOUNT=1)."
+    },
+    {
+      "id": "tails-os",
+      "file": "Sistemas-Live/tails-amd64-7.17.1.iso",
+      "name": "Tails 7.17.1 OS (amd64)",
+      "size_bytes": 1894297600,
+      "sha256": "1571c61ed3542535e0edd1c04a6efaceb04bcc665f9d905be239f11398919cbe",
+      "url": "https://download.tails.net/tails/stable/tails-amd64-7.17.1/tails-amd64-7.17.1.iso",
+      "role": "Privacidad total con Tor obligatorio y amnesia completa en RAM (cero rastros en disco)."
+    }
+  ],
+  "rescue_isos": [
+    {
+      "id": "systemrescue",
+      "file": "Rescate-Diagnostico/systemrescue-13.03-amd64.iso",
+      "name": "SystemRescue 13.03 (amd64)",
+      "size_bytes": 1434386432,
+      "sha256": "b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891",
+      "url": "https://fastly-cdn.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso",
+      "role": "Suite de rescate técnica: GParted, TestDisk, PhotoRec, ddrescue, chntpw (contraseñas Windows), smartctl y soporte NTFS/LUKS/BitLocker."
+    },
+    {
+      "id": "clonezilla-live",
+      "file": "Rescate-Diagnostico/clonezilla-live-3.3.3-37-amd64.iso",
+      "name": "Clonezilla Live 3.3.3-37 (amd64)",
+      "size_bytes": 505413632,
+      "sha256": "3079458d926a37d3533e5d5caeb61b6e49c2dc69e2c97e0332ef37986bb3414f",
+      "url": "https://sourceforge.net/projects/clonezilla/files/clonezilla_live_stable/3.3.3-37/clonezilla-live-3.3.3-37-amd64.iso/download",
+      "role": "Clonación bit-a-bit y copias de seguridad completas de discos y particiones."
+    },
+    {
+      "id": "shredos",
+      "file": "Rescate-Diagnostico/shredos-0.43.1-x86_64-lite.iso",
+      "name": "ShredOS v0.43.1 Lite (x86_64)",
+      "size_bytes": 108003328,
+      "url": "https://github.com/PartialVolume/shredos.x86_64/releases/download/v2025.11_32_x86-64_0.43.1/shredos-2025.11_32_x86-64_v0.43.1_20261010_lite.iso",
+      "role": "Borrado seguro certificado de discos (NIST 800-88 / DoD 5220.22-M / PRNG)."
+    },
+    {
+      "id": "memtest86plus",
+      "file": "Rescate-Diagnostico/memtest86plus-9.00-x86_64.iso",
+      "name": "Memtest86+ v9.00 (x86_64 UEFI/BIOS)",
+      "size_bytes": 20293632,
+      "url": "https://memtest.org/download/v9.00/mt86plus_9.00_x86_64.grub.iso.zip",
+      "role": "Diagnóstico exhaustivo de memoria RAM defectuosa en equipos BIOS y UEFI."
+    }
+  ],
+  "models": [
+    {
+      "id": "coder-14b",
+      "file": "coder-14b.gguf",
+      "name": "Qwen 2.5 Coder 14B Instruct (Q4_K_M)",
+      "category": "coding",
+      "ram_tier": "16GB+",
+      "default_mode": "opencode",
+      "size_bytes": 8988110272,
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m.gguf",
+      "role": "Código Pro (OpenCode): refactors multi-archivo, debugging avanzado y Tool Calling preciso.",
+      "sampling": { "temp": 0.2, "top_p": 0.9, "top_k": 40, "repeat_penalty": 1.05 }
+    },
+    {
+      "id": "coder-7b",
+      "file": "coder-7b.gguf",
+      "name": "Qwen 2.5 Coder 7B Instruct (Q4_K_M)",
+      "category": "coding",
+      "ram_tier": "8GB",
+      "default_mode": "opencode",
+      "size_bytes": 4683073536,
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+      "role": "Código Rápido (OpenCode Estándar): equilibrado y ágil para portátiles de 8 GB RAM.",
+      "sampling": { "temp": 0.2, "top_p": 0.9, "top_k": 40, "repeat_penalty": 1.05 }
+    },
+    {
+      "id": "reasoning-14b",
+      "file": "reasoning-14b.gguf",
+      "name": "DeepSeek-R1-Distill-Qwen-14B (Q4_K_M)",
+      "category": "reasoning",
+      "ram_tier": "16GB+",
+      "default_mode": "opencode",
+      "size_bytes": 8988110240,
+      "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF/resolve/main/DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "role": "Razonamiento Profundo / Arquitectura: cadena de pensamiento (<think>) para diseño de sistemas y auditoría lógica.",
+      "sampling": { "temp": 0.6, "top_p": 0.95, "top_k": 40, "repeat_penalty": 1.0 }
+    },
+    {
+      "id": "reasoning-fast-4b",
+      "file": "reasoning-fast-4b.gguf",
+      "mmproj_file": "mmproj-reasoning-fast-4b.gguf",
+      "name": "Qwen 3.5 4B + Visión Multimodal (Q4_K_M)",
+      "category": "mobile-reasoning-vision",
+      "ram_tier": "4-8GB / Móvil",
+      "default_mode": "web",
+      "size_bytes": 2740937888,
+      "mmproj_size_bytes": 672423616,
+      "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf",
+      "mmproj_url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/mmproj-F16.gguf",
+      "role": "Ultra-Ligero, Móvil (iOS/Android) y Visión: respuestas instantáneas y análisis de capturas/OCR en equipos con poca RAM.",
+      "sampling": { "temp": 0.6, "top_p": 0.95, "top_k": 20, "repeat_penalty": 1.0 }
+    },
+    {
+      "id": "chat-gemma3-12b",
+      "file": "chat-gemma3-12b.gguf",
+      "mmproj_file": "mmproj-gemma3-12b.gguf",
+      "name": "Google Gemma 3 12B Instruct + Visión (Q4_K_M)",
+      "category": "conversational-writing-vision",
+      "ram_tier": "16GB+",
+      "default_mode": "web",
+      "size_bytes": 7300778336,
+      "mmproj_size_bytes": 854200448,
+      "url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf",
+      "mmproj_url": "https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/mmproj-F16.gguf",
+      "role": "Conversacional Pro + Redacción en Español + Visión Multimodal: diálogo natural, escritura elocuente, informes y OCR/imágenes.",
+      "sampling": { "temp": 0.7, "top_p": 0.95, "top_k": 64, "repeat_penalty": 1.0 }
+    },
+    {
+      "id": "security-hacking-7b",
+      "file": "security-hacking-7b.gguf",
+      "name": "WhiteRabbitNeo V3 7B (Q4_K_M)",
+      "category": "cybersecurity",
+      "ram_tier": "8GB",
+      "default_mode": "opencode",
+      "size_bytes": 4683074752,
+      "url": "https://huggingface.co/bartowski/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-GGUF/resolve/main/WhiteRabbitNeo_WhiteRabbitNeo-V3-7B-Q4_K_M.gguf",
+      "role": "Ciberseguridad & Hacking Ético: pentesting, Red & Blue Team, CTFs y scripts de auditoría (ideal dentro de Kali Linux Live + OpenCode).",
+      "sampling": { "temp": 0.4, "top_p": 0.9, "top_k": 40, "repeat_penalty": 1.05 }
+    },
+    {
+      "id": "doomsday-phi4-14b",
+      "file": "doomsday-phi4-14b.gguf",
+      "name": "Microsoft Phi-4 14B (IQ4_XS)",
+      "category": "doomsday-encyclopedia",
+      "ram_tier": "16GB+",
+      "default_mode": "web",
+      "size_bytes": 7941378496,
+      "url": "https://huggingface.co/bartowski/phi-4-GGUF/resolve/main/phi-4-IQ4_XS.gguf",
+      "role": "Enciclopedia 'Fin del Mundo' (Alta Densidad STEM): medicina/primeros auxilios, física, química, electrónica, mecánica, ingeniería y conocimiento offline.",
+      "sampling": { "temp": 0.5, "top_p": 0.95, "top_k": 40, "repeat_penalty": 1.02 }
+    },
+    {
+      "id": "embed-bge-m3",
+      "file": "embed-bge-m3.gguf",
+      "name": "BGE-M3 Multilingual Embeddings (Q8_0)",
+      "category": "embeddings",
+      "ram_tier": "2GB+",
+      "default_mode": "embeddings",
+      "size_bytes": 634553760,
+      "url": "https://huggingface.co/ggml-org/bge-m3-Q8_0-GGUF/resolve/main/bge-m3-q8_0.gguf",
+      "role": "Embeddings Semánticos / RAG Local: vectores multilingües (español/inglés) vía /v1/embeddings para búsqueda documental offline.",
+      "sampling": {}
+    }
+  ]
+}

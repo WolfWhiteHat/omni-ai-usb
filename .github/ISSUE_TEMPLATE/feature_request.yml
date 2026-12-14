@@ -1,0 +1,21 @@
+name: ✨ Propuesta de Mejora (Feature Request)
+description: Sugiere un nuevo modelo GGUF, herramienta Open-Source para Ventoy o mejora de scripts.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen de la mejora
+      description: Explica qué quieres añadir o mejorar y por qué encaja con un entorno 100% air-gapped.
+    validations:
+      required: true
+  - type: input
+    id: size_impact
+    attributes:
+      label: Impacto estimado en almacenamiento (si añade modelos o ISOs)
+      placeholder: "Ej: +1.5 GB (compatible con pendrive de 64 GB)"
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Detalles técnicos / URLs oficiales (si aplica)
