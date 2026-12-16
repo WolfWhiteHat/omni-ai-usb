@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="OMNI-AI USB — IA local, sin internet y sin instalar nada: todo en un pendrive" width="100%">
+<img src="docs/assets/portada.jpg" alt="OMNI-AI USB: un pendrive que despliega un ecosistema de IA local, con chips y núcleos de luz saliendo de él" width="100%">
 
 ### *8 modelos de IA locales + visión multimodal + agente OpenCode + Kali Linux Live + Tails (Tor) en un solo pendrive USB 3.2 — 100 % sin conexión*
 
@@ -10,6 +10,7 @@
 [![Ventoy](https://img.shields.io/badge/Ventoy-v1.1.18%20Secure%20Boot-FF6F00?style=for-the-badge)](MANUAL_INSTALACION.md)
 [![llama.cpp](https://img.shields.io/badge/llama.cpp-b12532%20Metal%2FVulkan-6200EA?style=for-the-badge)](models/MANIFEST.json)
 [![OpenCode](https://img.shields.io/badge/OpenCode-v1.19.6%20Air--Gapped-111111?style=for-the-badge)](config/opencode.json)
+[![Web](https://img.shields.io/badge/🌐%20ver%20en-me.aletheiadx.com-f97316?style=for-the-badge)](https://me.aletheiadx.com/proyectos/omni-ai-usb)
 
 ---
 
@@ -27,6 +28,7 @@
 - [Los 8 modelos](#-matriz-de-los-8-modelos-especializados)
 - [Documentación](#-documentación-y-replicación-rápida)
 - [Seguridad, licencia y comunidad](#️-seguridad-licencia-y-comunidad)
+- [Autor](#-autor)
 
 > 🧭 **Arquitectura completa con diagramas** (construcción, arranque, privacidad y RAG): [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md)
 
@@ -259,3 +261,18 @@ sudo ./install-ventoy-mac.sh /dev/diskX     # Paso 1: Ventoy (o Ventoy2Disk en W
 - **[🧭 CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Código de conducta de la comunidad (Contributor Covenant v2.1).
 - **[💬 SUPPORT.md](SUPPORT.md)** — Canales de soporte, plantillas de incidencias y guías por plataforma.
 
+---
+
+## 👤 Autor
+
+<p align="center">
+  <img src="docs/assets/autor.png" alt="Avatar de WolfWhiteHat saludando con dos dedos" width="140"/>
+  &nbsp;&nbsp;
+  <img src="docs/assets/logo_wolfwhitehat.jpg" alt="Logo de WolfWhiteHat: lobo blanco" width="140"/>
+</p>
+
+<p align="center">
+  Hecho por <b>WolfWhiteHat</b>: ML Engineer y AI Platform Architect.<br/>
+  Más proyectos y contacto en <a href="https://me.aletheiadx.com"><b>me.aletheiadx.com</b></a> ·
+  ficha de este proyecto en <a href="https://me.aletheiadx.com/proyectos/omni-ai-usb">me.aletheiadx.com/proyectos/omni-ai-usb</a>.
+</p>
