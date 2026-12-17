@@ -86,6 +86,10 @@ mkdir -p ~/omni-prueba
 
 ## ¿Qué es OMNI-AI USB?
 
+<p align="center">
+  <img src="docs/assets/plataformas.jpg" alt="El pendrive en el centro conectado por haces de luz a un portátil, un PC de sobremesa, un portátil robusto y un móvil, sin cables ni nube" width="100%"/>
+</p>
+
 **OMNI-AI USB** convierte un único pendrive USB 3.2 de **64 GB** en una estación portátil completa de **Inteligencia Artificial, programación agéntica, ciberseguridad y privacidad extrema** que funciona **sin internet, sin telemetría y sin instalar nada en el equipo anfitrión**:
 
 - **🤖 8 Modelos de IA especializados + 2 Proyectores de Visión Multimodal + Custom GGUF (`47.47 GB`):** programación pro (`Qwen 2.5 Coder 14B/7B`), razonamiento profundo (`DeepSeek-R1 14B`), chat y redacción en español + OCR/visión (`Gemma 3 12B` y `Qwen 3.5 4B`), hacking ético (`WhiteRabbitNeo V3 7B`), enciclopedia STEM "Fin del Mundo" (`Microsoft Phi-4 14B`), embeddings RAG (`BGE-M3`) y **autodetección de cualquier `.gguf` personalizado (`[9]`)**.
@@ -98,6 +102,10 @@ mkdir -p ~/omni-prueba
 ---
 
 ## 🏗️ Arquitectura y Estructura Completa del Pendrive (64 GB)
+
+<p align="center">
+  <img src="docs/assets/nucleos.jpg" alt="Despiece del pendrive: sobre la placa flotan ocho núcleos de cristal de colores, uno por modelo de IA" width="100%"/>
+</p>
 
 El pendrive utiliza esquema **MBR** con **dos particiones** creadas por **Ventoy v1.1.18** para maximizar compatibilidad simultánea en BIOS/UEFI, macOS, Windows, Linux, iOS y Android:
 
